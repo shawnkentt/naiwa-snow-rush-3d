@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 410">
+ <defs>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff" offset=".38"/><stop stop-color="#8adeff" offset="1"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff98b" offset=".25"/><stop stop-color="#ffad15" offset=".9"/></linearGradient>
+ <g id="letters" font-family="Arial Black,DejaVu Sans,sans-serif" font-weight="1000" text-anchor="middle" stroke-linejoin="round" paint-order="stroke fill">
+ <text x="495" y="199" font-size="232" textLength="827" lengthAdjust="spacingAndGlyphs" fill="url(#sun)">NAIWA</text>
+ <text x="495" y="340" font-size="153" textLength="905" lengthAdjust="spacingAndGlyphs" fill="url(#snow)">SNOW RUSH</text>
+ </g></defs>
+ <g transform="rotate(-4 495 205) skewX(-6) translate(23)">
+ <use href="#letters" stroke="white" stroke-width="55" y="10"/>
+ <use href="#letters" stroke="#123678" stroke-width="40" y="13"/>
+ <use href="#letters" stroke="#0564b9" stroke-width="35"/>
+ </g>
+</svg>
