@@ -292,11 +292,16 @@ function rearCar(o,warningOnly=false){
 }
 
 // Draw after snow and rider so the one-line caption stays legible during a pass.
+const carLines=[
+ ['你有这么好的车为什么不早点告诉我','Why didn’t you tell me you had a car this nice?'],
+ ['啊啊啊这个这个','Ahhh… this, this…'],
+ ['1000万以内最好的车！','The best car under 10 million yuan!']
+];
 function rearBubble(o){
  const delta=g.d-o.z,eta=-delta/courseSpeed(o.z);
  if(eta>.57||delta>=64)return;
  const [x,y,l]=rearProjection(delta,eta,o.x);
- const line=english?'Why didn’t you tell me you had a car this nice?':'你有这么好的车为什么不早点告诉我';
+ const line=carLines[o.quote??0][english?1:0];
  ctx.save();
  ctx.globalAlpha=clamp((.57-eta)/.12)*clamp((64-delta)/18);
  const font=clamp(Math.min(W*.042,H*.039),12,21);

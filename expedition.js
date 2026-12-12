@@ -69,6 +69,7 @@ function moveObjects(){
    if(o.k==='rear'){
      const eta=(o.z-g.d)/courseSpeed(o.z);
      if(!o.locked&&eta<=1.28){
+       o.quote=Math.floor(Math.random()*carLines.length);
        o.x=g.dir;o.locked=true;
        for(const delay of [0,.23])for(const hz of [335,422])tone(hz,hz*.96,.20,.062,'square',delay)
      }
