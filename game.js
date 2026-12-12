@@ -602,7 +602,7 @@ addEventListener('pointerup',e=>{
 addEventListener('pointercancel',()=>{holding=false;touch=null});
 addEventListener('keyup',e=>{if(['KeyW','Space','ArrowUp'].includes(e.code))holding=false});
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT'||e.target.closest('#portal2d'))return;
  let k=e.code,act={ArrowUp:'up',KeyW:'up',Space:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'}[k];
  if(k==='Tab')return;
  if(mode==='buried'){

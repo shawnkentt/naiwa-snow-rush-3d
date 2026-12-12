@@ -1,6 +1,7 @@
 let english=false;
 try{english=localStorage.getItem('nw.language')==='en'}catch{}
 const englishUI={
+ "返回 2D": "Back to 2D",
  "奶蛙酷跑 雪山大冒险": "Naiwa Snow Rush",
  "选择玩法": "Game mode",
  "经典模式": "Classic",

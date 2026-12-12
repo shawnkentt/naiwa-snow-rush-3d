@@ -231,3 +231,14 @@ html[lang=en] #closet strong,html[lang=en] #closet small{font-size:13px}
  html[lang=en] #bossMeter{font-size:10px}
 }
 #dimension{position:absolute;right:0;bottom:4%;background:linear-gradient(#ff6338,#c91d36);transform:rotate(-9deg);padding:.04em .38em;border:.10em solid white;box-shadow:0 .12em #0d417b;border-radius:.37em;font:italic 1000 clamp(20px,4vmin,54px)/1.1 system-ui;color:white;letter-spacing:-.045em}
+#portal2d{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap;font:900 clamp(13px,1.9vmin,18px)/1.35 system-ui;color:#10386c;background:linear-gradient(#fff598,#ffbc35);padding:.38em .72em;border:2px solid white;border-radius:24px;box-shadow:0 3px #994814;text-decoration:none;touch-action:manipulation}
+#portal2d svg{width:1.18em;height:1.18em;stroke-width:2;stroke-linejoin:round}
+#portal2d span{font-size:1.45em;line-height:.7}
+#portal2d:focus-visible{outline:3px solid #10386c;outline-offset:3px}
+#portal2d:active{transform:translateY(2px);box-shadow:0 1px #994814}
+@media(max-width:370px),(orientation:landscape) and (max-width:640px){
+ .league{gap:5px;max-width:96vw}
+ .league select{min-width:0}
+ #portal2d,#language{padding-inline:.55em}
+ #portal2d svg{display:none}
+}
