@@ -5,7 +5,7 @@ const alpine=(()=>{
  if(!T)return null;
  let gl;
  try{gl=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})}
- catch(e){console.warn('WebGL unavailable, using classic view',e);return null}
+ catch{gl=softwareSnow(T)}
  const world=new T.Scene(),camera=new T.PerspectiveCamera(),F=6.5,Z=F/14;
  const tint=new T.Color(),m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),p=new T.Vector3(),s=new T.Vector3();
  const uniform={clearDepth:{value:16},mist:{value:0},shade:{value:0},haze:{value:new T.Color(0xc8e7ff)}};

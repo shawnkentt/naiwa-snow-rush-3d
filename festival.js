@@ -150,7 +150,7 @@ function events(prev){
    announce(risk?'险峰 · 连续换道':'缓坡 · 跳蹲交替',1)
  }
  if(g.bossActive)extendVolley();
- if(cross(799)&&g.route==='险峰'){credit(12);announce('险峰通关 +12 星币',1);chime()}
+ if(cross(799)&&g.route==='险峰'){credit(12);announce('险峰通关 +12 奶币',1);chime()}
  if(cross(810))g.route='';
  if(r>=1260&&r<1500){
    const i=Math.floor((r-1260)/60);
@@ -322,7 +322,7 @@ function emotion(run){
 function recordScore(){
  if(mode!=='end'||g.revived||g.finalized)return;
  g.finalized=true;
- best=Math.max(best,Math.floor(g.d));save(recordKey(),best);
+ best=Math.max(best,Number(get(recordKey(),0)),Math.floor(g.d));save(recordKey(),best);
  label('best',best);label('top',best);
  $('revive').disabled=true;
  if(wallet>=REVIVE_COST)show('secondLife',false);

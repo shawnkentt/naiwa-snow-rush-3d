@@ -7,7 +7,7 @@ const levels={
  normal:{title:'标准',speed:1.10,interval:1.14,first:135,spacing:235,lateGain:.22,desc:'后半程连续换道、跳跃和下蹲。坐骑和道具至少间隔 235 米。'},
  hard:{title:'极限',startKmh:170,speed:1.46,interval:.82,first:200,spacing:360,lateGain:.30,
    lead:32,charge:180,firstRival:450,rampEvery:10,buildUp:400,slalom:true,
-   desc:'雪崩紧追，后程连续变道。180 点笑气可释放冲击波，坐骑和道具至少间隔 360 米。'}
+   desc:'170 km/h 起步，全程加速。180 点笑气可释放冲击波，坐骑和道具至少间隔 360 米。'}
 };
 const tracks=['free','slope','lake','forest','town','aurora','storm'];
 let courseIndex=Math.max(0,tracks.indexOf(get('course','free')))-1;
@@ -243,7 +243,7 @@ function panel(ended){stopTheme();touch=null;holding=false;
 
  breeze();
  label('outcome',ended?(pb?'新纪录！':g.chasing?'被雪崩追上了':'奶蛙摔倒了'):'休息一下');
- label('summary',(g.revived?'已复活 · 不计纪录　':'')+g.tuning.title+'难度 · 坐骑最高叠到 '+g.peak+' 层');
+ label('summary',(g.revived?'已复活 · 不计纪录　':'')+g.tuning.title+'难度 · 最多叠乘 '+g.peak+' 层');
  label('tricks',(g.chasing?'雪崩追逐':'经典模式')+'  ·  翻转 '+g.turns+' 圈  ·  双翻 '+g.doubles+' 次');
  $('stat').textContent=m+' m';$('sum').textContent=g.coins;$('top').textContent=best;
  label('again',ended?'再来一局':'继续游戏');
@@ -332,7 +332,7 @@ function land(){
  g.turns+=double?2:1;g.mult=Math.min(5,g.mult+(double?2:1));score((double?150:60)*g.mult);
  if(double){earn('flip');g.doubles++;credit(3);burst(18,'gold',.4);chime()}
  let gain=Math.min(50-g.gap,bonus);escapeBy(bonus);
- announce((double?'双翻落地  +3 星币':'稳稳落地')+(g.chasing&&gain>=1?'  +'+Math.floor(gain)+' m':''),.93);
+ announce((double?'双翻落地  +3 奶币':'稳稳落地')+(g.chasing&&gain>=1?'  +'+Math.floor(gain)+' m':''),.93);
  g.flip=false;g.turnAt=null;
  }
  tone(136,55,.20,.12,'triangle');if(g.buffer>0)jump()
@@ -356,7 +356,7 @@ function addJoy(n){
 function mount(k){
  if(g.rides.length===3||riding(k)){
    credit(3);burst(12,'gold',.52);tone(870,1560,.27);
-   if(!g.flip)announce('伙伴奖励  +3 星币',.65);return
+   if(!g.flip)announce('伙伴奖励  +3 奶币',.65);return
  }
  g.rides.unshift(k);g.peak=Math.max(g.peak,g.rides.length);g.rebound=.32;
  if(k==='egg')g.eggHp=2;
