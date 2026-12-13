@@ -4,7 +4,35 @@
 <meta name="theme-color" content="#149dec"><link rel="stylesheet" href="ui.css?v=1.0.1">
 <link rel="preload" as="image" href="home.webp">
 
+
+<style>
+#page-loader{position:fixed;z-index:99999;inset:0 0 auto;height:3px;pointer-events:none;opacity:1;transition:opacity .38s ease}
+#page-loader-track{height:100%;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
+#page-loader-bar{height:100%;width:4%;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#42d7ff 0%,#168fff 55%,#b5f4ff 100%);box-shadow:0 0 10px #54dfff,0 0 22px rgba(36,157,255,.65);transition:width .22s cubic-bezier(.2,.7,.2,1)}
+#page-loader.done{opacity:0}
+@media(prefers-reduced-motion:reduce){#page-loader,#page-loader-bar{transition:none}}
+</style>
+<script>
+(function(){
+  var progress=4, finished=false, bar;
+  function paint(){if(bar)bar.style.width=progress+'%';}
+  function tick(){
+    if(finished)return;
+    progress+=Math.max(.12,(92-progress)*.018);
+    paint();
+    requestAnimationFrame(function(){setTimeout(tick,90);});
+  }
+  document.addEventListener('DOMContentLoaded',function(){bar=document.getElementById('page-loader-bar');paint();});
+  window.addEventListener('load',function(){
+    finished=true;
+    if(!bar)bar=document.getElementById('page-loader-bar');
+    if(bar){progress=100;paint();var wrap=document.getElementById('page-loader');setTimeout(function(){if(wrap)wrap.classList.add('done');},180);setTimeout(function(){if(wrap)wrap.remove();},650);}
+  },{once:true});
+  if(document.readyState==='complete')finished=true;else tick();
+})();
+</script>
 </head><body>
+<div id="page-loader" aria-hidden="true"><div id="page-loader-track"><div id="page-loader-bar"></div></div></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
 <symbol viewBox="0 0 24 24" id="sound"><path d="M11 4 5 9H2v6h3l6 5Z" fill="currentColor"/><path d="M15 8q4 4 0 8m3-12q8 8 0 16"/></symbol>
 <symbol viewBox="0 0 24 24" id="mute"><path d="M11 4 5 9H2v6h3l6 5Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
