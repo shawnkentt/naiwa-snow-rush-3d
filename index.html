@@ -6,9 +6,10 @@
 
 
 <style>
-#page-loader{position:fixed;z-index:99999;inset:0 0 auto;height:3px;pointer-events:none;opacity:1;transition:opacity .38s ease}
-#page-loader-track{height:100%;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
-#page-loader-bar{height:100%;width:4%;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#42d7ff 0%,#168fff 55%,#b5f4ff 100%);box-shadow:0 0 10px #54dfff,0 0 22px rgba(36,157,255,.65);transition:width .22s cubic-bezier(.2,.7,.2,1)}
+#page-loader{position:fixed;z-index:99999;top:0;left:0;right:0;height:9px;pointer-events:none;opacity:1;transition:opacity .38s ease;background:rgba(3,18,38,.42);box-shadow:0 2px 12px rgba(0,35,75,.28)}
+#page-loader-track{height:100%;width:100%;background:rgba(2,14,30,.24);overflow:hidden}
+#page-loader-bar{position:relative;height:100%;width:4%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#00d9ff 0%,#168fff 48%,#a9f7ff 82%,#ffffff 100%);box-shadow:0 0 8px #35dfff,0 0 18px rgba(36,157,255,.95),0 0 30px rgba(36,157,255,.55);transition:width .22s cubic-bezier(.2,.7,.2,1)}
+#page-loader-bar:after{content:"";position:absolute;right:0;top:0;height:100%;width:34px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));filter:blur(2px)}
 #page-loader.done{opacity:0}
 @media(prefers-reduced-motion:reduce){#page-loader,#page-loader-bar{transition:none}}
 </style>
